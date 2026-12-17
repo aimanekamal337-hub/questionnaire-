@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Votre avis compte ! | Célébration de fin d’année, CMC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Questionnaire de satisfaction de la célébration de fin d’année du CMC. Environ 2 minutes, réponses anonymes.">
+<meta name="theme-color" content="#4a0f1a">
+<style>
+:root{--wine:#4a0f1a;--wine2:#6b1a2a;--gold:#c9973a;--gold-d:#8a5f12;--cream:#fbf5ea;--ink:#2a1216;--muted:#6b5358;--line:#e3d3b8;--bad:#a4261c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--cream);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:700;letter-spacing:-.01em}
+.top{background:var(--wine);color:#fff4e0;text-align:center;padding:28px 20px 34px;position:relative;overflow:hidden}
+.top:before,.top:after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,var(--gold) 2px,transparent 2.5px),radial-gradient(circle,#f2d89a 1.5px,transparent 2px);background-size:46px 46px,70px 70px;background-position:8px 12px,30px 40px;opacity:.28;pointer-events:none}
+.top>*{position:relative;z-index:1}
+.kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#f2d89a;margin:0 0 10px}
+.top h1{font-size:clamp(28px,8vw,40px);line-height:1.1;margin:0 0 10px}
+.meta{margin:0;color:#f2d89a;font-size:15px}
+main{max-width:620px;margin:-18px auto 0;padding:0 16px 40px;position:relative;z-index:2}
+.card{background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:0 10px 30px rgba(74,15,26,.12)}
+.card:before{content:"";display:block;height:3px;width:56px;background:var(--gold);border-radius:3px;margin:0 0 18px}
+.card h2{font-size:clamp(24px,6.5vw,30px);line-height:1.2;margin:0 0 12px;color:var(--wine)}
+.card p{margin:0 0 14px}
+.note{color:var(--muted);font-size:15px}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:14px;font:700 18px/1.2 inherit;font-family:inherit;padding:14px 18px;cursor:pointer;background:var(--wine);color:#fff4e0;text-align:center}
+.btn:hover{background:var(--wine2)}
+.btn.ghost{background:transparent;color:var(--wine);border:2px solid var(--wine)}
+.btn[disabled]{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #1a5fb4;outline-offset:3px}
+.priv{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.demo{background:#fff1d6;border:1px solid var(--gold);color:#5b3b00;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 14px}
+.prog{margin:0 0 20px}
+.prog-top{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px}
+.bar{height:8px;background:#efe3cb;border-radius:8px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-d));border-radius:8px;transition:width .25s}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin:0 0 6px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:700;font-size:clamp(21px,5.6vw,25px);line-height:1.3;color:var(--wine)}
+.opt-note{display:inline-block;font:600 13px/1 inherit;font-family:inherit;color:var(--gold-d);margin-bottom:12px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.scale{grid-template-columns:repeat(5,1fr);gap:8px}
+.scale .opt span{justify-content:center;padding:0;min-height:62px;font:700 24px/1 inherit;font-family:"Iowan Old Style",Georgia,serif}
+.scale .opt span:before{display:none}
+.scale .opt input:checked+span{background:var(--wine);color:#fff4e0}
+.legend{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
+.hint{font-size:15px;color:var(--muted);margin:2px 0 0}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;font-weight:600}
+.opt span:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--gold-d);background:#fff}
+.opt input:checked+span{border-color:var(--wine);background:#f8e9e6;box-shadow:inset 0 0 0 1px var(--wine)}
+.opt input:checked+span:before{background:radial-gradient(circle,var(--wine) 0 45%,#fff 50%);border-color:var(--wine)}
+.opt input:focus-visible+span{outline:3px solid #1a5fb4;outline-offset:2px}
+textarea{width:100%;min-height:150px;margin-top:14px;padding:14px;border:2px solid var(--line);border-radius:14px;font:inherit;color:var(--ink);resize:vertical;background:#fff}
+.count{text-align:right;font-size:13px;color:var(--muted)}
+.err{color:var(--bad);font-weight:600;margin:12px 0 0;min-height:1.4em}
+.nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}
+.nav.one{grid-template-columns:1fr}
+.done{text-align:center}
+.done .big{font-size:46px;line-height:1;margin:0 0 10px;color:var(--gold)}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <p class="kicker">CMC</p>
+  <h1>Célébration de fin d’année</h1>
+  <p class="meta">29 décembre · Restaurant pédagogique du CMC</p>
+</header>
+<main>
+  <div id="demo" class="demo hide" role="note"><b>Mode test :</b> les réponses ne sont pas encore enregistrées. L’organisateur doit relier le formulaire à une feuille Google (voir les instructions).</div>
+  <div class="card" id="card" aria-live="polite"></div>
+  <noscript><div class="card">Ce questionnaire a besoin de JavaScript. Veuillez l’activer dans votre navigateur.</div></noscript>
+</main>
+<script>
+// ====== À MODIFIER PAR L’ORGANISATEUR ======
+// Colle ici l’adresse de l’application web Google Apps Script (voir apps-script.gs).
+var ENDPOINT = '';
+// ===========================================
+
+var SAT=['1','2','3','4','5'];
+var Q=[
+{id:'global',t:'rate',q:'Globalement, quel est votre niveau de satisfaction concernant l’événement ?',req:1},
+{id:'organisation',t:'rate',q:'Comment évaluez-vous l’organisation de l’événement ?'},
+{id:'ambiance',t:'rate',q:'Comment évaluez-vous l’ambiance de l’événement ?'},
+{id:'programme',t:'rate',q:'Comment évaluez-vous le programme et les activités ?'},
+{id:'accueil',t:'rate',q:'Comment évaluez-vous l’accueil et les informations fournies ?'},
+{id:'moment_prefere',t:'text',q:'Quel a été votre moment préféré ?',ph:'Écrivez en quelques mots…',max:300},
+{id:'ameliorations',t:'text',q:'Qu’est-ce que nous pourrions améliorer pour le prochain événement ?',ph:'Vos idées et suggestions…',max:600},
+{id:'reparticiper',t:'choice',q:'Souhaitez-vous participer à nouveau à un événement organisé par le CMC ?',o:['Oui','Peut-être','Non'],req:1}
+];
+var A={},step=0,card=document.getElementById('card');
+if(!ENDPOINT)document.getElementById('demo').classList.remove('hide');
+
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function welcome(){
+  card.innerHTML='<h2>Votre avis compte !</h2>'+
+  '<p>Merci d’être venu(e) célébrer la fin d’année avec nous. Votre présence a rendu cette soirée spéciale.</p>'+
+  '<p class="note">Ce questionnaire prend environ 2 minutes.</p>'+
+  '<button class="btn" id="go" type="button">Commencer le questionnaire</button>'+
+  '<p class="priv"><b>Réponses anonymes.</b> Nous ne demandons ni nom, ni e-mail, ni aucune information personnelle.</p>';
+  document.getElementById('go').onclick=function(){step=1;render()};
+  focusTop();
+}
+
+function render(){
+  if(step===0)return welcome();
+  var q=Q[step-1],last=step===Q.length,pct=Math.round((step-1)/Q.length*100);
+  var h='<div class="prog"><div class="prog-top"><span>Question '+step+' sur '+Q.length+'</span><span>'+pct+' %</span></div>'+
+  '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="Progression"><i style="width:'+pct+'%"></i></div></div>'+
+  '<form id="f" novalidate><fieldset><legend id="lg" tabindex="-1">'+esc(q.q)+'</legend>'+(q.req?'':'<span class="opt-note">Facultatif</span>');
+  if(q.t==='text'){
+    h+='<label class="hide" for="tx">'+esc(q.q)+'</label><textarea id="tx" maxlength="'+q.max+'" placeholder="'+esc(q.ph)+'">'+esc(A[q.id]||'')+'</textarea><div class="count" id="ct"></div>';
+  }else{
+    var rate=q.t==='rate',o=rate?SAT:q.o;
+    if(rate)h+='<p class="hint">Notez de 1 à 5 : 1 = très insatisfait(e), 5 = très satisfait(e).</p>';
+    h+='<div class="opts'+(rate?' scale':'')+'" role="radiogroup" aria-labelledby="lg">';
+    o.forEach(function(v){h+='<label class="opt"><input type="radio" name="r" value="'+esc(v)+'"'+(rate?' aria-label="'+v+' sur 5"':'')+(A[q.id]===v?' checked':'')+'><span>'+esc(v)+'</span></label>'});
+    h+='</div>';
+    if(rate)h+='<div class="legend" aria-hidden="true"><span>Très insatisfait(e)</span><span>Très satisfait(e)</span></div>';
+  }
+  h+='</fieldset><p class="err" id="er" role="alert"></p><div class="nav'+(step===1?' one':'')+'">'+
+  (step>1?'<button type="button" class="btn ghost" id="bk">Retour</button>':'')+
+  '<button type="submit" class="btn" id="nx">'+(last?'Envoyer mes réponses':'Suivant')+'</button></div></form>';
+  card.innerHTML=h;
+  var f=document.getElementById('f'),tx=document.getElementById('tx');
+  if(tx){var ct=document.getElementById('ct');var u=function(){ct.textContent=tx.value.length+' / '+q.max};tx.oninput=u;u()}
+  if(step>1)document.getElementById('bk').onclick=function(){save(q);step--;render()};
+  f.onsubmit=function(e){e.preventDefault();next(q,last)};
+  focusTop();
+}
+
+function save(q){
+  if(q.t==='text'){var t=document.getElementById('tx');A[q.id]=t?t.value.trim():''}
+  else{var c=document.querySelector('input[name=r]:checked');if(c)A[q.id]=c.value}
+}
+
+function next(q,last){
+  save(q);
+  if(q.req&&!A[q.id]){document.getElementById('er').textContent='Merci de choisir une réponse pour continuer.';var r=document.querySelector('input[name=r]');if(r)r.focus();return}
+  if(!last){step++;render();return}
+  send();
+}
+
+function send(){
+  var b=document.getElementById('nx'),er=document.getElementById('er');
+  b.disabled=true;b.textContent='Envoi en cours…';er.textContent='';
+  var payload={date:new Date().toISOString(),evenement:'Célébration de fin d’année CMC'};
+  Q.forEach(function(q){payload[q.id]=A[q.id]||''});
+  if(!ENDPOINT){setTimeout(function(){finish(false)},400);return}
+  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+  .then(function(){finish(true)})
+  .catch(function(){b.disabled=false;b.textContent='Envoyer mes réponses';er.textContent='L’envoi n’a pas fonctionné. Vérifiez votre connexion et réessayez.'});
+}
+
+function finish(saved){
+  card.innerHTML='<div class="done"><p class="big serif" aria-hidden="true">✦</p><h2>Merci d’avoir partagé votre avis !</h2>'+
+  '<p>Votre réponse nous aidera à améliorer les prochains événements du CMC.</p>'+
+  (saved?'':'<p class="demo">Mode test : cette réponse n’a pas été enregistrée.</p>')+'</div>';
+  focusTop();
+}
+
+function focusTop(){
+  var t=document.getElementById('lg')||card.querySelector('h2');
+  if(t){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+welcome();
+</script>
+</body>
+</html>
